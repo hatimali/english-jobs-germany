@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English jobs in Germany</title>
+<meta name="description" content="A searchable list of companies in Germany that hire for English-language positions, with careers links.">
+<meta property="og:title" content="English jobs in Germany">
+<meta property="og:description" content="Companies in Germany that hire in English, searchable by city and industry.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16171a);--ink:light-dark(#15161a,#f3f3f0);--soft:light-dark(#5a5d66,#b0b3bb);--line:light-dark(#dcdde1,#34363c);--y:#ffd100;--yi:#15161a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DIN Alternate",Bahnschrift,"Segoe UI",system-ui,sans-serif}
+header{background:var(--y);color:var(--yi)}
+.w{max-width:1160px;margin:auto;padding:0 max(16px,4vw)}
+header .w{padding-top:40px;padding-bottom:36px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;margin:0 0 12px;max-width:16ch;text-wrap:balance}
+header p{margin:0;max-width:60ch;font-size:17px}
+form{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:12px;padding-block:24px 12px}
+label{font-size:14px;color:var(--soft)}
+input,select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px}
+:focus-visible{outline:3px solid #2468d8;outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.bar p{margin:0}
+button{font:inherit;height:44px;padding:0 14px;background:none;color:var(--ink);border:1px solid var(--soft);border-radius:6px;cursor:pointer}
+ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+li{display:grid;grid-template-columns:2.2fr 1.5fr 1.3fr auto;gap:4px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+h2{font-size:20px;margin:0;line-height:1.25}
+li p{margin:0;font-size:14px;color:var(--soft)}
+.city span{display:inline-block;background:var(--y);color:var(--yi);border:1.5px solid var(--yi);border-radius:4px;padding:1px 8px;margin:2px 4px 2px 0;font-size:14px}
+li .st{color:var(--ink)}
+a.go{display:inline-flex;align-items:center;height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border-radius:6px;text-decoration:none;white-space:nowrap}
+a.go:hover{text-decoration:underline}
+footer{padding-block:36px 56px}footer h2{margin:24px 0 6px}footer p{max-width:70ch;margin:0 0 10px}footer a{color:inherit}
+@media(max-width:820px){form{grid-template-columns:1fr 1fr}form label:first-child,form label:last-child{grid-column:1/-1}li{grid-template-columns:1fr auto}li>*{grid-column:1}li .go{grid-column:2;grid-row:1}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Companies hiring in English in Germany</h1>
+<p><span id="total"></span> companies with careers links, checked on 20 December 2026. Always read the language requirement in the job ad before you apply.</p>
+</div></header>
+<main class="w">
+<form id="f" role="search">
+<label>Company or role<input id="q" type="search" placeholder="For example N26 or engineer" autocomplete="off"></label>
+<label>City<select id="c"><option value="">All cities</option></select></label>
+<label>Industry<select id="i"><option value="">All industries</option></select></label>
+<label>How it was checked<select id="g"><option value="">All companies</option><option value="A">English ads confirmed</option><option value="B">English ads found, lighter check</option><option value="C">Not checked</option></select></label>
+</form>
+<div class="bar"><p id="n" aria-live="polite"></p><button id="r" type="button">Clear filters</button></div>
+<ul id="l"></ul>
+<noscript><p>This list needs JavaScript. The full list is also in the <a href="https://github.com/hatimali/english-jobs-germany">README on GitHub</a>.</p></noscript>
+</main>
+<footer class="w">
+<h2>What the labels mean</h2>
+<p><b>English ads confirmed:</b> at least one English-language ad in Germany where an automated text check found no German requirement. The number shows how many ads. For very large employers only a sample was checked.</p>
+<p><b>English ads found, lighter check:</b> English-language ads were found, but the stricter language check could not be run. German may be required more often.</p>
+<p><b>Not checked:</b> large international employers included from general knowledge. Many of their roles do need German.</p>
+<h2>Good to know</h2>
+<p>The list is not complete and job ads change daily. Automated checks make mistakes. A listing does not mean a company sponsors visas. Cities come from the ads, or from the company's main German location where the ads did not say.</p>
+<p>Made by <a href="https://www.instagram.com/hatimali.de">Hatim Ali</a>. Not affiliated with any company listed. <a href="https://github.com/hatimali/english-jobs-germany/issues">Suggest a company or report a broken link</a>.</p>
+</footer>
+<script src="companies.js"></script>
+<script>
+{
+const D=window.COMPANIES,$=s=>document.getElementById(s),F=['q','c','i','g'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const status=r=>r.g==='A'?`${r.a} English ${r.a===1?'ad':'ads'} confirmed`:r.g==='B'?'English ads found, lighter check':'Not checked, German often needed';
+const fill=(id,v)=>v.forEach(x=>$(id).add(new Option(x,x)));
+fill('c',[...new Set(D.flatMap(r=>r.c))].sort((a,b)=>a.localeCompare(b)));
+fill('i',[...new Set(D.map(r=>r.i))].sort());
+$('total').textContent=D.length;
+const p=new URLSearchParams(location.search);F.forEach(k=>{if(p.get(k))$(k).value=p.get(k)});
+function draw(){
+ const q=norm($('q').value.trim()),c=$('c').value,i=$('i').value,g=$('g').value;
+ const m=D.filter(r=>(!c||r.c.includes(c))&&(!i||r.i===i)&&(!g||r.g===g)&&(!q||norm([r.n,r.i,...r.c,...(r.e||[])].join(' ')).includes(q)));
+ $('n').textContent=m.length?`${m.length} ${m.length===1?'company':'companies'}`:'No companies match. Try fewer filters.';
+ $('l').innerHTML=m.map(r=>`<li><div><h2>${esc(r.n)}</h2>${r.e?`<p>Seen: ${esc(r.e.join('; '))}</p>`:''}</div><p>${esc(r.i)}</p><div><div class="city">${r.c.map(x=>`<span>${esc(x)}</span>`).join('')}</div><p class="st">${status(r)}</p></div><a class="go" href="${esc(r.u)}" target="_blank" rel="noopener" aria-label="Careers at ${esc(r.n)}">Careers</a></li>`).join('');
+ const s=new URLSearchParams();F.forEach(k=>$(k).value&&s.set(k,$(k).value));
+ try{history.replaceState(null,'',s.size?'?'+s:location.pathname)}catch(e){}
+}
+$('f').addEventListener('input',draw);$('f').addEventListener('submit',e=>e.preventDefault());
+$('r').onclick=()=>{$('f').reset();F.forEach(k=>$(k).value='');draw()};
+draw();
+}
+</script>
+</body>
+</html>
